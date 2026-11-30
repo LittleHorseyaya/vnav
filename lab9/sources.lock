@@ -1,0 +1,10 @@
+# source directory | GitHub repository | commit | archive relative to lab9
+opencv|opencv/opencv|c3bb57afeaf030f10939204d48d7c2a3842f4293|opencv-4.4.0-lab9.tar.gz
+Pangolin|stevenlovegrove/Pangolin|dd801d244db3a8e27b7fe8020cd751404aa818fd|Pangolin.tar.gz
+ORB_SLAM3|UZ-SLAMLab/ORB_SLAM3|4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4|ORB_SLAM3.tar.gz
+gtsam|borglab/gtsam|4f66a491ffc83cf092d0d818b11dc35135521612|gtsam.tar.gz
+opengv|marcusabate/opengv|984e0d76a19e0afa9435f03adbc8aaccc9f92c23|opengv.tar.gz
+DBoW2|dorian3d/DBoW2|3924753db6145f12618e7de09b7e6b258db93c6e|DBoW2.tar.gz
+Kimera-RPGO|MIT-SPARK/Kimera-RPGO|d28b4df0570d642a2bb00e511344ce1110f87519|Kimera-RPGO.tar.gz
+Kimera-VIO|MIT-SPARK/Kimera-VIO|ce8c59b7b273ab5ac29db7e5572e1623760e19c7|Kimera-VIO.tar.gz
+LDSO|tum-vision/LDSO|9b0c48cfd3b3ee95a8dbf1aef2371ed4fca6f81a|ldso-build/LDSO.tar.gz

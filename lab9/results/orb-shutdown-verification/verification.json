@@ -1,0 +1,15 @@
+{
+  "original": {
+    "pairs": 3638,
+    "rmse_m": 0.03908423998185427,
+    "p95_m": 0.05981784205906833,
+    "last_frame_offset_ns": 0
+  },
+  "shutdown_fix": {
+    "pairs": 3638,
+    "rmse_m": 0.03893812126232011,
+    "p95_m": 0.06270857612770142,
+    "last_frame_offset_ns": 0,
+    "keyframes": 125
+  }
+}

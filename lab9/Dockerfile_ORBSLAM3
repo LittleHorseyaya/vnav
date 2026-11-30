@@ -1,0 +1,61 @@
+FROM ubuntu:20.04
+WORKDIR /workspace
+
+# To avoid tzdata asking for geographic location...
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends apt-utils
+RUN apt-get update \
+    && apt-get install -y \
+        build-essential \
+        ca-certificates \
+        cmake \
+        git \
+        libavcodec-dev \
+        libavformat-dev \
+        libboost-all-dev \
+        libdc1394-22-dev \
+        libeigen3-dev \
+        libglw1-mesa-dev \
+        libglew-dev \
+        libgtk2.0-dev \
+        libjpeg-dev \
+        libpng-dev \
+        libpython3-dev \
+        libssl-dev \
+        libswscale-dev \
+        libtbb-dev \
+        libtiff-dev \
+        pkg-config \
+        unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+ADD opencv-4.4.0-lab9.tar.gz /workspace/
+RUN cd opencv \
+    && mkdir build \
+    && cd build \
+    && cmake .. \
+             -DCMAKE_BUILD_TYPE=Release \
+             -DBUILD_EXAMPLES=OFF \
+             -DBUILD_DOCS=OFF \
+             -DBUILD_PERF_TESTS=OFF \
+             -DBUILD_TESTS=OFF \
+             -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && make -j$(nproc) install
+
+ADD Pangolin.tar.gz /workspace/
+RUN cd Pangolin \
+    && mkdir build \
+    && cd build \
+    && cmake .. \
+    && make -j$(nproc) install
+
+COPY orb_slam.patch orb_slam.patch
+ADD ORB_SLAM3.tar.gz /workspace/
+RUN cd ORB_SLAM3 \
+    && sed -i 's/IMU_STEREO, false);/IMU_STEREO, true);/' Examples/Stereo-Inertial/stereo_inertial_euroc.cc && grep -Fq 'IMU_STEREO, true);' Examples/Stereo-Inertial/stereo_inertial_euroc.cc \
+    && sed -i 's/\r$//' build.sh && sed -i -E 's/^make -j[0-9]*$/make -j1/' build.sh \
+    && bash -e build.sh
+
+COPY .run_orbslam.sh run_orbslam.sh
+CMD bash /workspace/run_orbslam.sh
